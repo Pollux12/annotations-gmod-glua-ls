@@ -395,7 +395,7 @@ function string.Right(str, num) end
 ---@realm menu
 ---@source https://wiki.facepunch.com/gmod/string.SetChar
 ---@param InputString string The input string
----@param Index number The character index, 1 is the first from left.
+---@param Index number The character index; 1 is the first from the left.
 ---@param ReplacementChar string String to replace with.
 ---@return string # ModifiedString
 function string.SetChar(InputString, Index, ReplacementChar) end

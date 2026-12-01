@@ -112,6 +112,8 @@ function mesh.TangentS(tangentS) end
 --- Tangents and binormals are using in bumpmap rendering.
 ---
 --- See also [mesh.TangentS](https://wiki.facepunch.com/gmod/mesh.TangentS) and [mesh.Begin](https://wiki.facepunch.com/gmod/mesh.Begin).
+---
+--- Some shaders might expect this data to be stored via [mesh.UserData](https://wiki.facepunch.com/gmod/mesh.UserData)
 ---@realm client
 ---@source https://wiki.facepunch.com/gmod/mesh.TangentT
 ---@overload fun(x: number, y: number, z: number)
@@ -137,7 +139,7 @@ function mesh.TexCoord(set, s, t, u, v) end
 ---@param tangentX number 
 ---@param tangentY number 
 ---@param tangentZ number 
----@param tangentHandedness number 
+---@param tangentHandedness number `1` or `-1`.
 function mesh.UserData(tangentX, tangentY, tangentZ, tangentHandedness) end
 
 ---Returns the amount of vertices that have been pushed via [mesh.AdvanceVertex](https://wiki.facepunch.com/gmod/mesh.AdvanceVertex).

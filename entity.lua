@@ -3904,7 +3904,7 @@ function Entity:RagdollStopControlling() end
 ---@source https://wiki.facepunch.com/gmod/Entity:RagdollUpdatePhysics
 function Entity:RagdollUpdatePhysics() end
 
----Removes (or deletes) a given [Entity](https://wiki.facepunch.com/gmod/Entity). Does nothing when called on [Player](https://wiki.facepunch.com/gmod/Player) or [game.GetWorld](https://wiki.facepunch.com/gmod/game.GetWorld) entity
+---Removes (or deletes) a given [Entity](https://wiki.facepunch.com/gmod/Entity). Does nothing when called on [Player](https://wiki.facepunch.com/gmod/Player), [world](https://wiki.facepunch.com/gmod/game.GetWorld) and some other internal engine entities
 ---
 --- The entity will continue to exist until the start of the next tick.
 --- To check if an entity will be removed in the next tick, see [Entity:IsMarkedForDeletion](https://wiki.facepunch.com/gmod/Entity:IsMarkedForDeletion)

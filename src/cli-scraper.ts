@@ -1,14 +1,13 @@
-import { WikiPageMarkupScraper, isLibrary, isClass } from './scrapers/wiki-page-markup-scraper.js';
-import { WikiPageListScraper } from './scrapers/wiki-page-list-scraper.js';
+import { WikiPageMarkupScraper } from './scrapers/wiki-page-markup-scraper.js';
+import { fetchWiki } from './scrapers/fetch-wiki.js';
 import packageJson from '../package.json' with { type: "json" };
 import { GluaApiWriter } from './api-writer/glua-api-writer.js';
-import { scrapeAndCollect } from './scrapers/collector.js';
 import { getWikiPageOutputPaths, writeMergedWikiPageJson } from './scrapers/wiki-page-output.js';
 import { writeMetadata } from './utils/metadata.js';
-import { RequestInitWithRetry } from 'fetch-retry';
 import { Command } from 'commander';
 import path from 'path';
 import fs from 'fs';
+import { setTimeout } from 'node:timers/promises';
 
 async function startScrape() {
   const program = new Command();
@@ -32,19 +31,17 @@ async function startScrape() {
   const baseDirectory = options.output.replace(/\/$/, '');
   const customDirectory = options.customOverrides?.replace(/\/$/, '') ?? null;
   const baseUrl = options.url.replace(/\/$/, '');
-  const pageListScraper = new WikiPageListScraper(`${baseUrl}/~pagelist?format=json`);
   const writer = new GluaApiWriter(baseDirectory);
 
-  const retryOptions: RequestInitWithRetry<typeof global.fetch> = {
-    retries: 5,
-    retryDelay: function (attempt, error, response) {
-      return Math.pow(2, attempt) * 500; // 500, 1000, 2000, 4000, 8000
-    }
+  console.log('Collecting all pages...');
+  const pageListUrl = `${baseUrl}/~pagelist?format=json`;
+  const pageList = await fetchWiki(pageListUrl, 'application/json');
+  const pageIndexes: unknown = JSON.parse(pageList.content);
+  if (!Array.isArray(pageIndexes) || !pageIndexes.length ||
+    !pageIndexes.every((page: unknown) =>
+      typeof page === 'object' && page !== null && 'address' in page && typeof page.address === 'string')) {
+    throw new Error(`Invalid or empty wiki page list from ${pageListUrl}`);
   }
-
-  pageListScraper.setRetryOptions(retryOptions);
-
-  writeMetadata(baseUrl, baseDirectory);
 
   if (options.wipe && fs.existsSync(baseDirectory))
     fs.rmSync(baseDirectory, { recursive: true });
@@ -81,57 +78,26 @@ async function startScrape() {
     }
   }
 
-  console.log('Collecting all pages...');
-  let collect_start = performance.now();
+  console.log(`Scraping ${pageIndexes.length} wiki pages...`);
+  const scrapeStart = performance.now();
 
-  const pageIndexes = await scrapeAndCollect(pageListScraper);
+  for (const [index, { address }] of pageIndexes.entries()) {
+    await setTimeout(100);
+    const url = `${baseUrl}/${address}?format=text`;
+    const { response, content } = await fetchWiki(url, 'text/plain');
+    const pageMarkups = await new WikiPageMarkupScraper(url).getScrapeCallback()(response, content);
+    if (pageMarkups.length === 0)
+      continue;
 
-  console.log(`Took ${Math.floor((performance.now() - collect_start) / 100) / 10}s!\n`);
-
-  console.log('Scraping all pages...');
-  let scrape_start = performance.now();
-
-  let cur = 0;
-  let queue: Promise<any>[] = [];
-  for (const pageIndex of pageIndexes) {
-    const pageMarkupScraper = new WikiPageMarkupScraper(`${baseUrl}/${pageIndex.address}?format=text`);
-
-    const indexForThis = cur++;
-    pageMarkupScraper.on('scraped', (url, pageMarkups) => {
-      if (pageMarkups.length === 0)
-        return;
-
-      const outputPaths = getWikiPageOutputPaths(baseDirectory, pageIndex.address);
-
-      // Write Lua API docs
-      writer.writePages(pageMarkups, outputPaths.luaPath, indexForThis);
-
-      // Write JSON data
-      if (!fs.existsSync(outputPaths.moduleDirectory))
-        fs.mkdirSync(outputPaths.moduleDirectory, { recursive: true });
-
-      writeMergedWikiPageJson(outputPaths.jsonPath, pageMarkups);
-    });
-
-    queue.push(pageMarkupScraper.scrape());
-
-    if (queue.length > 20) {
-      const results = await Promise.allSettled(queue);
-      for (const result of results) {
-        if (result.status === "rejected") console.warn("Failed to scrape a page!", result.reason);
-      }
-      queue = [];
-    }
+    const { luaPath, moduleDirectory, jsonPath } = getWikiPageOutputPaths(baseDirectory, address);
+    writer.writePages(pageMarkups, luaPath, index);
+    fs.mkdirSync(moduleDirectory, { recursive: true });
+    writeMergedWikiPageJson(jsonPath, pageMarkups);
   }
 
-  // Await any after the loop exits
-  const results = await Promise.allSettled(queue);
-  for (const result of results) {
-    if (result.status === "rejected") console.warn("Failed to scrape a page!", result.reason);
-  }
+  console.log(`Took ${Math.floor((performance.now() - scrapeStart) / 100) / 10}s!`);
 
-  console.log(`Took ${Math.floor((performance.now() - scrape_start) / 100) / 10}s!`);
-
+  await writeMetadata(baseUrl, baseDirectory);
   writer.writeToDisk();
 
   console.log(`Done with scraping! You can find the output in ${baseDirectory}`);
@@ -139,5 +105,5 @@ async function startScrape() {
 
 startScrape().catch((err) => {
   console.error(err);
-  process.exit(1);
+  process.exitCode = 1;
 });

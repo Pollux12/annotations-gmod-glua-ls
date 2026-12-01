@@ -398,16 +398,16 @@ function table.Random(haystack) end
 ---@return any # The value that was removed.
 function table.remove(tbl, index) end
 
----Removes the first instance of a given value from the specified table with [table.remove](https://wiki.facepunch.com/gmod/table.remove), then returns the key that the value was found at.
+---Removes only the first instance of the given value from the specified table.  
 ---
---- **WARNING**: Avoid usage of this function. It does not remove all instances of given value in the table, only the first found, and it does not work with non sequential tables!
+--- If the key for the value is a number, it will be removed using [table.remove](https://wiki.facepunch.com/gmod/table.remove).  In all other cases, keys will have their values set to `nil`.
 ---@realm shared
 ---@realm menu
 ---@source https://wiki.facepunch.com/gmod/table.RemoveByValue
 ---@param tbl table The table that will be searched.
----@param val any The value to find within the table.
----@return any # The key at which the value was found, or false if the value was not found.
-function table.RemoveByValue(tbl, val) end
+---@param value any The value to find within the table.
+---@return any # The key at which the value was found, or `false` if the value was not found.
+function table.RemoveByValue(tbl, value) end
 
 ---Returns a reversed copy of a sequential table. Any non-sequential and non-numeric keyvalue pairs will not be copied.
 ---@realm shared

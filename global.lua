@@ -2219,7 +2219,7 @@ function _G.MsgN(...) end
 ---@return Color # A Color or nil
 function _G.NamedColor(name) end
 
----Fails under certain conditions when called in coroutines
+---Fails under certain conditions when called in coroutines. Fixed in the next update.
 --- Creates a new [userdata](https://wiki.facepunch.com/gmod/userdata) object.
 ---@realm shared
 ---@realm menu

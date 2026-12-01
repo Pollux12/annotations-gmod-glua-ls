@@ -1194,12 +1194,18 @@ local MatProxyData = {}
 ---
 --- Many shaders use this to calculate lighting.
 ---@field normal Vector
----A normalized Vector representing a direction facing along (parallel with) the surface of the triangle that this vertex is a part of.
+---A normalized Vector representing a direction facing along (parallel with) the surface of the triangle that this vertex is a part of. Also known as `"TangentT"`.
+---
+--- Some shaders might expect this data in the `userdata` field instead.
 ---@field tangent Vector
----A normalized Vector representing a direction facing away from (perpendicular to) both the vertex's normal and tangent directions.
+---A normalized Vector representing a direction facing away from (perpendicular to) both the vertex's normal and tangent directions. Also known as `"TangentS"`.
 ---
 --- This is the result of a Vector:Cross between the vertex's normal and tangent directions.
 ---@field binormal Vector
+---A sequential table of four numbers whose purpose and expected values are determined by the shader.
+---
+--- Many Source Engine shaders to hold tangent information of the vertex in the order `tangentX`, `tangentY`, `tangentZ`, `tangentHandedness` (`1` or `-1`).
+---@field userdata number[]
 ---The position of the vertex in local space.
 ---@field pos Vector
 ---The horizontal coordinate of a position on the texture of the triangle that this vertex is a part of.  
@@ -1220,10 +1226,6 @@ local MatProxyData = {}
 ---
 --- Currently used exclusively by IMesh:BuildFromTriangles.
 ---@field v1 number
----A sequential table of four numbers whose purpose and expected values are determined by the shader.
----
---- Many Source Engine shaders to hold tangent information of the vertex in the order `tangentX`, `tangentY`, `tangentZ`, `tangentHandedness`.
----@field userdata number[]
 ---A sequential table of all the Structures/BoneWeight that affect this vertex.
 ---
 --- The total sum of their `weight` values should be `1`

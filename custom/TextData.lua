@@ -7,7 +7,7 @@
 --- Default: `"DermaDefault"`
 ---@field font? string
 ---This holds the X and Y coordinates. Key value 1 is x, key value 2 is y.
----@field pos? table
+---@field pos table
 ---The alignment of the X position. See Enums/TEXT_ALIGN
 ---
 --- Default: `TEXT_ALIGN_LEFT`

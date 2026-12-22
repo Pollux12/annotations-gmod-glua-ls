@@ -205,9 +205,9 @@ describe('custom and plugin annotation smoke checks', () => {
     expect(textData).toContain('---@field text? any');
   });
 
-  test('draw text structures keep every field draw.Text reads', () => {
+  test('draw text requires its position table but preserves optional fields', () => {
     const textData = readOutput('structures.lua').split('---@class (partial) TextData')[1]?.split('---@class')[0];
-    expect(Array.from(textData?.matchAll(/^---@field (\S+)/gm) ?? [], (match) => match[1])).toEqual(['text?', 'font?', 'pos?', 'xalign?', 'yalign?', 'color?']);
+    expect(Array.from(textData?.matchAll(/^---@field (\S+)/gm) ?? [], (match) => match[1])).toEqual(['text?', 'font?', 'pos', 'xalign?', 'yalign?', 'color?']);
   });
 
   test('cvars.Bool preserves the fallback type and permits an omitted fallback', () => {

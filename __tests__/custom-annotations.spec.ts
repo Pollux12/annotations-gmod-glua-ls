@@ -205,9 +205,16 @@ describe('custom and plugin annotation smoke checks', () => {
     expect(textData).toContain('---@field text? any');
   });
 
-  test('draw text requires its position table but preserves optional fields', () => {
+  test('draw text requires its position table and gives the other fields their defaults', () => {
     const textData = readOutput('structures.lua').split('---@class (partial) TextData')[1]?.split('---@class')[0];
-    expect(Array.from(textData?.matchAll(/^---@field (\S+)/gm) ?? [], (match) => match[1])).toEqual(['text?', 'font?', 'pos', 'xalign?', 'yalign?', 'color?']);
+    expect(Array.from(textData?.matchAll(/^---@field (.+)/gm) ?? [], (match) => match[1])).toEqual([
+      'text? any',
+      'font string="DermaDefault"',
+      'pos table',
+      'xalign TEXT_ALIGN=TEXT_ALIGN_LEFT',
+      'yalign TEXT_ALIGN=TEXT_ALIGN_TOP',
+      'color Color=color_white',
+    ]);
   });
 
   test('cvars.Bool preserves the fallback type and permits an omitted fallback', () => {

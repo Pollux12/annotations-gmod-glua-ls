@@ -5,18 +5,18 @@
 ---The font to draw with. List of default fonts can be found Default_Fonts.
 ---
 --- Default: `"DermaDefault"`
----@field font? string
+---@field font string="DermaDefault"
 ---This holds the X and Y coordinates. Key value 1 is x, key value 2 is y.
 ---@field pos table
 ---The alignment of the X position. See Enums/TEXT_ALIGN
 ---
 --- Default: `TEXT_ALIGN_LEFT`
----@field xalign? TEXT_ALIGN
+---@field xalign TEXT_ALIGN=TEXT_ALIGN_LEFT
 ---The alignment of the Y position. See Enums/TEXT_ALIGN
 ---
 --- Default: `TEXT_ALIGN_TOP`
----@field yalign? TEXT_ALIGN
+---@field yalign TEXT_ALIGN=TEXT_ALIGN_TOP
 ---The text color
 ---
 --- Default: `color_white`
----@field color? Color
+---@field color Color=color_white

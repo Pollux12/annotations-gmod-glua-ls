@@ -1,0 +1,17 @@
+---Draws a rounded box with text in it.
+---@realm client
+---@realm menu
+---@source https://wiki.facepunch.com/gmod/draw.WordBox
+---@param bordersize number Size of border, should be multiple of 2. Ideally this will be 8 or 16.
+---@param x number The X Coordinate.
+---@param y number The Y Coordinate.
+---@param text string Text to draw.
+---@[call_arg("gmod.font", "reference")]
+---@param font string Font to draw in. See surface.CreateFont to create your own, or Default_Fonts for a list of default fonts.
+---@param boxcolor Color The box color. Uses Color.
+---@param textcolor Color The text color. Uses Color.
+---@param xalign? number The alignment of the X coordinate using Enums/TEXT_ALIGN.
+---@param yalign? number The alignment of the Y coordinate using Enums/TEXT_ALIGN.
+---@return number # The width of the word box.
+---@return number # The height of the word box.
+function draw.WordBox(bordersize, x, y, text, font, boxcolor, textcolor, xalign, yalign) end

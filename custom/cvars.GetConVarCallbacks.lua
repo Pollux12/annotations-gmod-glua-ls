@@ -1,0 +1,11 @@
+---Returns a table of the given [ConVar](https://wiki.facepunch.com/gmod/ConVar)s callbacks.
+---@realm shared
+---@realm menu
+---@source https://wiki.facepunch.com/gmod/cvars.GetConVarCallbacks
+---@[call_arg("gmod.convar", "reference")]
+---@param name string The name of the ConVar.
+---@param createIfNotFound? boolean Whether or not to create the internal callback table for given ConVar if there isn't one yet.
+---
+--- This argument is internal and should not be used.
+---@return table # A table of the convar's callbacks, or nil if the convar doesn't exist.
+function cvars.GetConVarCallbacks(name, createIfNotFound) end

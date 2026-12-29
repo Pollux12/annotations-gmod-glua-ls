@@ -1,0 +1,11 @@
+---Adjusts a previously created ([timer.Create](https://wiki.facepunch.com/gmod/timer.Create)) timer with the given identifier.
+---@realm shared
+---@realm menu
+---@source https://wiki.facepunch.com/gmod/timer.Adjust
+---@[call_arg("gmod.timer", "reference")]
+---@param identifier any Identifier of the timer to adjust.
+---@param delay number The delay interval in seconds. **Must be specified.**
+---@param repetitions? number Repetitions. Use `0` for infinite or `nil` to keep previous value.
+---@param func? function The new function. Use `nil` to keep previous value.
+---@return boolean # `true` if succeeded.
+function timer.Adjust(identifier, delay, repetitions, func) end

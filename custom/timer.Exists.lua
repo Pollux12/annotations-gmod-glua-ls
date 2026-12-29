@@ -1,0 +1,15 @@
+---Returns whenever the given timer exists or not.
+---
+--- For debugging purposes you can use the following commands:
+--- * `lua_dumptimers_cl`
+--- * `lua_dumptimers_sv`
+--- * `lua_dumptimers_menu`
+---
+--- These will list all active timers in each realm.
+---@realm shared
+---@realm menu
+---@source https://wiki.facepunch.com/gmod/timer.Exists
+---@[call_arg("gmod.timer", "exists")]
+---@param identifier string Identifier of the timer.
+---@return boolean # Returns true if the timer exists, false if it doesn't
+function timer.Exists(identifier) end

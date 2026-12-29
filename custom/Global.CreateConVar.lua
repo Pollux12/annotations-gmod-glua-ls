@@ -4,8 +4,10 @@
 ---@source https://wiki.facepunch.com/gmod/Global.CreateConVar
 ---@[call_arg("gmod.convar", "define_server")]
 ---@param name string
+---@[call_arg("gmod.convar", "value")]
 ---@param value string|number
 ---@param flags? FCVAR|number[]
+---@[call_arg("gmod.convar", "description")]
 ---@param helptext? string
 ---@param min? number
 ---@param max? number

@@ -3,6 +3,7 @@
 ---@realm menu
 ---@source https://wiki.facepunch.com/gmod/draw.SimpleTextOutlined
 ---@param Text any The text to draw.
+---@[call_arg("gmod.font", "reference")]
 ---@param font? string The font name to draw with. See surface.CreateFont to create your own, or Default_Fonts for a list of default fonts.
 ---@param x? number The X Coordinate.
 ---@param y? number The Y Coordinate.

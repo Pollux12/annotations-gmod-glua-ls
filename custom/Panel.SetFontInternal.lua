@@ -1,0 +1,12 @@
+---Sets the font used to render this panel's text. This works for [Label](https://wiki.facepunch.com/gmod/Label), [TextEntry](https://wiki.facepunch.com/gmod/TextEntry) and [RichText](https://wiki.facepunch.com/gmod/RichText), but it's a better idea to use their local `SetFont` ([DTextEntry:SetFont](https://wiki.facepunch.com/gmod/DTextEntry:SetFont), [DLabel:SetFont](https://wiki.facepunch.com/gmod/DLabel:SetFont)) methods when available.
+---
+--- To retrieve the font used by a panel, call [Panel:GetFont](https://wiki.facepunch.com/gmod/Panel:GetFont).
+---@realm client
+---@realm menu
+---@source https://wiki.facepunch.com/gmod/Panel:SetFontInternal
+---@[call_arg("gmod.font", "reference")]
+---@param fontName string The name of the font.
+---
+--- See Default_Fonts for a list of existing fonts.
+--- Alternatively, use surface.CreateFont to create your own custom font.
+function Panel:SetFontInternal(fontName) end

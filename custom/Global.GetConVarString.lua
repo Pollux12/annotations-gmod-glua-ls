@@ -1,0 +1,14 @@
+---Returns the string value [ConVar](https://wiki.facepunch.com/gmod/ConVar) with the specified name.
+---
+--- This function will return an empty string if the ConVar does not exist. Use [cvars.String](https://wiki.facepunch.com/gmod/cvars.String) to specify your own default.
+---
+--- Will return the value of [game.MaxPlayers](https://wiki.facepunch.com/gmod/game.MaxPlayers) (as a string) if `maxplayers` is specified as the ConVar name, even though `maxplayers` is not a ConVar. (it is a console **command**) You should be using aforementioned Lua function instead for that case.
+---
+--- In performance intensive places such as think and rendering callbacks/hooks, it is advised to use [ConVar:GetString](https://wiki.facepunch.com/gmod/ConVar:GetString) on a [ConVar](https://wiki.facepunch.com/gmod/ConVar) object directly, which be retrieved via [Global.GetConVar](https://wiki.facepunch.com/gmod/Global.GetConVar), or from existing [Global.CreateConVar](https://wiki.facepunch.com/gmod/Global.CreateConVar) call.
+---@realm shared
+---@realm menu
+---@source https://wiki.facepunch.com/gmod/Global.GetConVarString
+---@[call_arg("gmod.convar", "reference")]
+---@param name string Name of the ConVar to get the value of.
+---@return string # The ConVar's value.
+function _G.GetConVarString(name) end

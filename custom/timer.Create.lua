@@ -4,7 +4,9 @@
 ---@source https://wiki.facepunch.com/gmod/timer.Create
 ---@[call_arg("gmod.timer", "define")]
 ---@param identifier string Identifier of the timer to create.
+---@[call_arg("gmod.timer", "delay")]
 ---@param delay number The delay interval in seconds.
+---@[call_arg("gmod.timer", "repetitions")]
 ---@param repetitions number The number of times to repeat the timer. Use `0` for infinite repetitions.
 ---@[call_arg("gmod.timer", "callback")]
 ---@param func function Function called when timer has finished the countdown.

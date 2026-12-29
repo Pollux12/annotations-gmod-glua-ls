@@ -7,6 +7,7 @@
 ---@[call_arg("gmod.concommand", "callback")]
 ---@param callback fun(ply: Player, cmd: string, args: string[], argStr: string) Callback run when the command is executed.
 ---@param autoComplete? function
+---@[call_arg("gmod.concommand", "description")]
 ---@param helpText? string
 ---@param flags? FCVAR|number[]
 function concommand.Add(name, callback, autoComplete, helpText, flags) end

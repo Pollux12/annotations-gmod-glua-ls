@@ -1180,6 +1180,61 @@ describe('custom and plugin annotation smoke checks', () => {
     }
   });
 
+  test.each([
+    ['language.lua', 'language.Add', 'placeholder', 'gmod.localization', 'define'],
+    ['language.lua', 'language.Add', 'fulltext', 'gmod.localization', 'value'],
+    ['language.lua', 'language.GetPhrase', 'phrase', 'gmod.localization', 'reference'],
+    ['surface.lua', 'surface.CreateFont', 'fontName', 'gmod.font', 'define'],
+    ['surface.lua', 'surface.CreateFont', 'fontData', 'gmod.font', 'data'],
+    ['surface.lua', 'surface.SetFont', 'fontName', 'gmod.font', 'reference'],
+    ['draw.lua', 'draw.SimpleText', 'font?', 'gmod.font', 'reference'],
+    ['draw.lua', 'draw.SimpleTextOutlined', 'font?', 'gmod.font', 'reference'],
+    ['draw.lua', 'draw.DrawText', 'font?', 'gmod.font', 'reference'],
+    ['draw.lua', 'draw.WordBox', 'font', 'gmod.font', 'reference'],
+    ['draw.lua', 'draw.GetFontHeight', 'font', 'gmod.font', 'reference'],
+    ['dlabel.lua', 'DLabel:SetFont', 'fontName', 'gmod.font', 'reference'],
+    ['dtextentry.lua', 'DTextEntry:SetFont', 'font', 'gmod.font', 'reference'],
+    ['panel.lua', 'Panel:SetFontInternal', 'fontName', 'gmod.font', 'reference'],
+    ['timer.lua', 'timer.Create', 'delay', 'gmod.timer', 'delay'],
+    ['timer.lua', 'timer.Create', 'repetitions', 'gmod.timer', 'repetitions'],
+    ['timer.lua', 'timer.Exists', 'identifier', 'gmod.timer', 'exists'],
+    ['timer.lua', 'timer.Adjust', 'identifier', 'gmod.timer', 'reference'],
+    ['timer.lua', 'timer.Destroy', 'identifier', 'gmod.timer', 'reference'],
+    ['timer.lua', 'timer.Pause', 'identifier', 'gmod.timer', 'reference'],
+    ['timer.lua', 'timer.UnPause', 'identifier', 'gmod.timer', 'reference'],
+    ['timer.lua', 'timer.Start', 'identifier', 'gmod.timer', 'reference'],
+    ['timer.lua', 'timer.Stop', 'identifier', 'gmod.timer', 'reference'],
+    ['timer.lua', 'timer.Toggle', 'identifier', 'gmod.timer', 'reference'],
+    ['timer.lua', 'timer.TimeLeft', 'identifier', 'gmod.timer', 'reference'],
+    ['timer.lua', 'timer.RepsLeft', 'identifier', 'gmod.timer', 'reference'],
+    ['timer.lua', 'timer.Remove', 'identifier', 'gmod.timer', 'reference'],
+    ['concommand.lua', 'concommand.Add', 'helpText?', 'gmod.concommand', 'description'],
+    ['concommand.lua', 'concommand.Remove', 'name', 'gmod.concommand', 'reference'],
+    ['global.lua', '_G.RunConsoleCommand', 'command', 'gmod.concommand', 'reference'],
+    ['global.lua', '_G.RunConsoleCommand', 'command', 'gmod.convar', 'reference'],
+    ['global.lua', '_G.CreateConVar', 'value', 'gmod.convar', 'value'],
+    ['global.lua', '_G.CreateConVar', 'helptext?', 'gmod.convar', 'description'],
+    ['global.lua', '_G.CreateClientConVar', 'default', 'gmod.convar', 'value'],
+    ['global.lua', '_G.CreateClientConVar', 'helptext?', 'gmod.convar', 'description'],
+    ['global.lua', '_G.GetConVarNumber', 'name', 'gmod.convar', 'reference'],
+    ['global.lua', '_G.GetConVarString', 'name', 'gmod.convar', 'reference'],
+    ['cvars.lua', 'cvars.AddChangeCallback', 'name', 'gmod.convar', 'reference'],
+    ['cvars.lua', 'cvars.RemoveChangeCallback', 'name', 'gmod.convar', 'reference'],
+    ['cvars.lua', 'cvars.GetConVarCallbacks', 'name', 'gmod.convar', 'reference'],
+    ['cvars.lua', 'cvars.Bool', 'cvar', 'gmod.convar', 'reference'],
+    ['cvars.lua', 'cvars.Number', 'cvar', 'gmod.convar', 'reference'],
+    ['cvars.lua', 'cvars.String', 'cvar', 'gmod.convar', 'reference'],
+  ])('%s %s marks %s with the %s %s role', (file, func, param, domain, role) => {
+    const blocks = functionBlocks(readOutput(file), `function ${func}(`);
+    expect(blocks).toHaveLength(1);
+    const lines = blocks[0].split('\n');
+    const paramLine = lines.findIndex((line) => line.startsWith(`---@param ${param} `));
+    const above = lines.slice(0, paramLine).reverse();
+    const attributes = above.slice(0, above.findIndex((line) => !line.startsWith('---@[')));
+    expect(paramLine).toBeGreaterThan(0);
+    expect(attributes).toContain(`---@[call_arg("${domain}", "${role}")]`);
+  });
+
   test('table.Inherit retains a strict table fallback and tags exact copy-missing inference', () => {
     const output = readOutput('table.lua').replace(/\r\n/g, '\n');
     const blocks = output.split(/\n\n+/).filter((part) => part.includes('function table.Inherit('));

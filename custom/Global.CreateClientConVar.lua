@@ -3,9 +3,11 @@
 ---@source https://wiki.facepunch.com/gmod/Global.CreateClientConVar
 ---@[call_arg("gmod.convar", "define_client")]
 ---@param name string
+---@[call_arg("gmod.convar", "value")]
 ---@param default string|number
 ---@param shouldsave? boolean
 ---@param userinfo? boolean
+---@[call_arg("gmod.convar", "description")]
 ---@param helptext? string
 ---@param min? number
 ---@param max? number

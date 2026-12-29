@@ -1,0 +1,19 @@
+---Creates a new font.
+---
+--- To prevent the font from displaying incorrectly when using the `outline` setting, set `antialias` to false. This will ensure the text properly fills out the entire outline.
+---
+--- Be sure to check the [List of Default Fonts](https://wiki.facepunch.com/gmod/Default_Fonts) first! Those fonts can be used without using this function.
+---
+--- See Also: [Finding the Font Name](https://wiki.facepunch.com/gmod/Finding_the_Font_Name).
+---
+--- **WARNING**: Due to the static nature of fonts, do **NOT** create the font more than once. You should only be creating them once, it is recommended to create them at the top of your script. Do not use this function within [GM:HUDPaint](https://wiki.facepunch.com/gmod/GM:HUDPaint) or any other hook!
+---
+--- Define fonts that you will actually use, as fonts are very taxing on performance and will cause crashes! Do not create fonts for every size.
+---@realm client
+---@realm menu
+---@source https://wiki.facepunch.com/gmod/surface.CreateFont
+---@[call_arg("gmod.font", "define")]
+---@param fontName string The new font name.
+---@[call_arg("gmod.font", "data")]
+---@param fontData FontData The font properties. See the Structures/FontData.
+function surface.CreateFont(fontName, fontData) end

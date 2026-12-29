@@ -1,0 +1,14 @@
+---Simple draw text at position, but this will expand newlines and tabs.
+---
+--- See also [MarkupObject](https://wiki.facepunch.com/gmod/MarkupObject) for limited width and markup support.
+---@realm client
+---@realm menu
+---@source https://wiki.facepunch.com/gmod/draw.DrawText
+---@param text string Text to be drawn.
+---@[call_arg("gmod.font", "reference")]
+---@param font? string Name of font to draw the text in. See surface.CreateFont to create your own, or Default Fonts for a list of default fonts.
+---@param x? number The X Coordinate.
+---@param y? number The Y Coordinate.
+---@param color? Color Color to draw the text in. Uses Color.
+---@param xAlign? number Where to align the text horizontally. Uses the Enums/TEXT_ALIGN.
+function draw.DrawText(text, font, x, y, color, xAlign) end

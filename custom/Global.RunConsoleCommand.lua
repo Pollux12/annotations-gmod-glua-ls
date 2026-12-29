@@ -1,0 +1,13 @@
+---Executes the given [console command](https://wiki.facepunch.com/gmod/Console_commands) with the parameters.
+---
+--- Will be ran on the local client if used clientside, will run on the server if ran serverside. Keep in mind that the server and client are one and the same in singleplayer and for listen server hosts.
+---
+--- **NOTE**: Some commands/convars are blocked from being ran/changed using this function, usually to prevent harm/annoyance to clients. For a list of blocked commands, see [Blocked ConCommands](https://wiki.facepunch.com/gmod/Blocked_ConCommands).
+---@realm shared
+---@realm menu
+---@source https://wiki.facepunch.com/gmod/Global.RunConsoleCommand
+---@[call_arg("gmod.concommand", "reference")]
+---@[call_arg("gmod.convar", "reference")]
+---@param command string The command to be executed.
+---@param ... any The arguments. Note, that unlike Player:ConCommand, you must pass each argument as a new string, not separating them with a space.
+function _G.RunConsoleCommand(command, ...) end

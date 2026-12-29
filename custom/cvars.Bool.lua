@@ -4,6 +4,7 @@
 ---@source https://wiki.facepunch.com/gmod/cvars.Bool
 ---@generic T
 ---@overload fun(cvar: string): boolean?
+---@[call_arg("gmod.convar", "reference")]
 ---@param cvar string Name of console variable.
 ---@param default T The value to return if the console variable does not exist.
 ---@return boolean|T # Retrieved value.

@@ -2431,7 +2431,7 @@ function Player:UnLock() end
 ---@source https://wiki.facepunch.com/gmod/Player:UnSpectate
 function Player:UnSpectate() end
 
----Returns the player's user ID. This number will always be unique, but will reset if the player reconnects. (Always increments for each connecting player)
+---Returns the player's user ID. This number is unique among currently connected players, but can be reused after a player disconnects, and resets when the player reconnects. IDs are assigned incrementally per connection, wrapping from `32766` back to `0` (values are between `0` and `32766`).
 ---
 --- You can use [Global.Player](https://wiki.facepunch.com/gmod/Global.Player) global function to get a player by their user ID.
 ---@realm shared

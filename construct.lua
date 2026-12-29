@@ -19,10 +19,11 @@ construct = {}
 ---@param startOn? number If > 0, enabled from spawn.
 ---@param toggle number If != 0, pressing the key toggles the magnet, otherwise you'll have to hold the key to keep it enabled.
 ---@param vel? Vector Velocity to set on spawn.
----@param aVel? Angle Angular velocity to set on spawn.
+---@param aVel? Vector Angular velocity to set on spawn, in `degrees/s` local to the magnet, as PhysObj:AddAngleVelocity takes it.
 ---@param frozen? boolean Freeze the magnet on start.
 ---@return Entity # The magnet.
 function construct.Magnet(ply, pos, ang, model, material, key, maxObjects, strength, nopull, allowrot, startOn, toggle, vel, aVel, frozen) end
+
 
 ---Sets props physical properties.
 ---@realm server

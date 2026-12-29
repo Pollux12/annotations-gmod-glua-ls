@@ -32,9 +32,10 @@ function _G.AddBackgroundImage(path) end
 ---@realm menu
 ---@source https://wiki.facepunch.com/gmod/Global.AddConsoleCommand
 ---@param name string The name of the console command to add.
----@param helpText string The help text.
----@param flags FCVAR Concommand flags using Enums/FCVAR.
+---@param helpText? string The help text.
+---@param flags? FCVAR|number[] Concommand flags using Enums/FCVAR, or a table of them.
 function _G.AddConsoleCommand(name, helpText, flags) end
+
 
 ---Marks a Lua file to be sent to clients.
 ---@realm shared
@@ -161,8 +162,9 @@ function _G.CancelLoading() end
 ---Sets the active main menu background image to a random entry from the background images pool. Images are added with [Global.AddBackgroundImage](https://wiki.facepunch.com/gmod/Global.AddBackgroundImage).
 ---@realm menu
 ---@source https://wiki.facepunch.com/gmod/Global.ChangeBackground
----@param currentgm string Apparently does nothing.
+---@param currentgm? string The gamemode the background is for. The background is not changed again for the gamemode it last changed for.
 function _G.ChangeBackground(currentgm) end
+
 
 ---Automatically called by the engine when a panel is hovered over with the mouse
 ---@realm client
@@ -615,10 +617,11 @@ function _G.Derma_Install_Convar_Functions(target) end
 ---@realm menu
 ---@source https://wiki.facepunch.com/gmod/Global.Derma_Message
 ---@param Text string The text within the created panel.
----@param Title string The title of the created panel.
----@param Button string The text of the button to close the panel.
+---@param Title? string The title of the created panel. Defaults to `"Message"`.
+---@param Button? string The text of the button to close the panel. Defaults to `"#dialog.ok"`.
 ---@return DFrame # The created DFrame
 function _G.Derma_Message(Text, Title, Button) end
+
 
 ---Shows a message box in the middle of the screen, with up to 4 buttons they can press.
 ---@realm client
@@ -783,8 +786,9 @@ function _G.DrawSunbeams(darken, multiplier, sunSize, sunX, sunY) end
 ---@realm client
 ---@source https://wiki.facepunch.com/gmod/Global.DrawTexturize
 ---@param Scale number Scale of the texture. A smaller number creates a larger texture.
----@param BaseTexture number This will be the texture to use in the effect. Make sure you use Global.Material to get the texture number.
+---@param BaseTexture IMaterial This will be the texture to use in the effect. Make sure you use Global.Material to get the material.
 function _G.DrawTexturize(Scale, BaseTexture) end
+
 
 ---Draws the toy town shader, which blurs the top and bottom of your screen. This can make very large objects look like toys, hence the name.
 ---@realm client
@@ -964,9 +968,13 @@ function _G.Error(...) end
 function _G.error(message, errorLevel) end
 
 
----Throws a Lua error but does not break out of the current call stack.
+---Throws a Lua error but does not break out of the current call stack.  
 --- This function will not print a stack trace like a normal error would.
---- Essentially similar if not equivalent to [Global.Msg](https://wiki.facepunch.com/gmod/Global.Msg).
+---
+--- Useful for printing entirely custom error messages, including the stack.
+---
+--- See [Global.Msg](https://wiki.facepunch.com/gmod/Global.Msg) for a function that just prints a message to console.
+--- See [Global.ErrorNoHaltWithStack](https://wiki.facepunch.com/gmod/Global.ErrorNoHaltWithStack) for a function that also prints the current Lua stack.
 ---@realm shared
 ---@realm menu
 ---@source https://wiki.facepunch.com/gmod/Global.ErrorNoHalt
@@ -975,7 +983,7 @@ function _G.ErrorNoHalt(...) end
 
 ---Throws a Lua error but does not break out of the current call stack.
 ---
---- This function will print a stack trace like a normal error would.
+--- This function will print a stack trace like a normal error would, unlike [Global.ErrorNoHalt](https://wiki.facepunch.com/gmod/Global.ErrorNoHalt).
 ---@realm shared
 ---@realm menu
 ---@source https://wiki.facepunch.com/gmod/Global.ErrorNoHaltWithStack
@@ -2580,7 +2588,9 @@ function _G.RegisterDermaMenuForClose(menu) end
 ---@realm shared
 ---@realm menu
 ---@source https://wiki.facepunch.com/gmod/Global.RegisterMetaTable
+---@[call_arg("gmod.metatable", "define")]
 ---@param metaName string The new metatable name. Cannot override existing types.
+---@[call_arg("gmod.metatable", "table")]
 ---@[adds_field("MetaID", "integer")]
 ---@[adds_field("MetaName", "string")]
 ---@param metaTable table The new metatable table. It will be given a `MetaID` and `MetaName` fields.
@@ -2617,9 +2627,10 @@ function _G.RenderAngles() end
 ---@param radialSteps number Amount of radial steps to render the effect with
 ---@param passes number Amount of render passes
 ---@param spin boolean Whether to cycle the frame or not
----@param inView table Table of view data
----@param fov number FOV to render the effect with
+---@param inView? table Table of view data. Defaults to a full screen view at `origin` and `angle`.
+---@param fov? number FOV to render the effect with. Used only when `inView` is not given.
 function _G.RenderDoF(origin, angle, usableFocusPoint, angleSize, radialSteps, passes, spin, inView, fov) end
+
 
 ---Renders the stereoscopic post-process effect
 ---@realm client

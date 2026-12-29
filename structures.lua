@@ -1241,7 +1241,7 @@ local MeshVertex = {}
 ---@class (partial) ModelInfo
 ---Identical to Entity:SkinCount.
 ---@field SkinCount number
----Valve key-value formatted info about the model's physics (Constraint Info, etc). This is limited to 4096 characters.
+---Valve key-value formatted info about the model's physics (Constraint Info, etc).
 ---
 --- This data can be parsed into a Lua table via util.KeyValuesToTablePreserveOrder
 ---@field KeyValues string
@@ -1655,22 +1655,23 @@ local Preset = {}
 --- Table used by [Global.FireProblem](https://wiki.facepunch.com/gmod/Global.FireProblem) function.
 ---@realm menu
 ---@source https://wiki.facepunch.com/gmod/Structures/Problem
+--- Table used by [Global.FireProblem](https://wiki.facepunch.com/gmod/Global.FireProblem) function.
+---@realm menu
+---@source https://wiki.facepunch.com/gmod/Structures/Problem
 ---@class (partial) Problem
----The Problem ID.
----@field id string
+---The Problem ID. Defaults to `text`.
+---@field id? string
 ---The Text to Display.
 ---@field text string
----The Problem severity.
----@field severity number
+---The Problem severity. Defaults to `0`.
+---@field severity? number
 ---The Problem Type. Possible values are:
 --- * config
 --- * hardware
 --- * addons
 ---@field type string
 ---a Function that fixes the Problem.
----@field fix function
-
-local Problem = {}
+---@field fix? function
 
 ---Structure used for [properties.Add](https://wiki.facepunch.com/gmod/properties.Add).
 ---@realm shared
@@ -2336,8 +2337,24 @@ local TeamData = {}
 ---@class (partial) TextData
 ---Text to be drawn.
 ---@field text? any
+---The font to draw with. List of default fonts can be found Default_Fonts.
+---
+--- Default: `"DermaDefault"`
+---@field font string="DermaDefault"
 ---This holds the X and Y coordinates. Key value 1 is x, key value 2 is y.
----@field pos? table
+---@field pos table
+---The alignment of the X position. See Enums/TEXT_ALIGN
+---
+--- Default: `TEXT_ALIGN_LEFT`
+---@field xalign TEXT_ALIGN=TEXT_ALIGN_LEFT
+---The alignment of the Y position. See Enums/TEXT_ALIGN
+---
+--- Default: `TEXT_ALIGN_TOP`
+---@field yalign TEXT_ALIGN=TEXT_ALIGN_TOP
+---The text color
+---
+--- Default: `color_white`
+---@field color Color=color_white
 
 ---Structure used for [draw.TexturedQuad](https://wiki.facepunch.com/gmod/draw.TexturedQuad).
 ---@class (partial) TextureData

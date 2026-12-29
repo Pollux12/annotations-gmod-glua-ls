@@ -51,6 +51,19 @@ function NPC:AutoMovement(interval, target) end
 ---@return Entity # The created serverside ragdoll, nil if failed or a clientside ragdoll created. 
 function NPC:BecomeRagdoll(info) end
 
+---Returns whether the NPC can build a route (a path) to the given point using given parameters.
+---
+--- It does so by actually (trying to) build the route.
+---@realm server
+---@source https://wiki.facepunch.com/gmod/NPC:CanBuildRoute
+---@param endPos Vector The goal position to build a path towards.
+---@param startPos? Vector If given, a start position override. Defaults to NPC's current position.
+---@param goalTolerance? number How close, in Hammer Units, the route must get to `endPos` to count. Defaults to NPC:GetGoalTolerance.
+---@param targetEnt? Entity An optional entity the movement traces ignore.
+---@param bLocalGoodWithinTol? boolean When `true`, a blocked local route still counts if the point where it was blocked is within `goalTolerance` of `endPos`.
+---@return boolean # Whether a path with given parameters was built or not.
+function NPC:CanBuildRoute(endPos, startPos, goalTolerance, targetEnt, bLocalGoodWithinTol) end
+
 ---Adds a capability to the NPC.
 ---@realm server
 ---@source https://wiki.facepunch.com/gmod/NPC:CapabilitiesAdd
@@ -164,6 +177,12 @@ function NPC:ExitScriptedSequence() end
 ---@realm server
 ---@source https://wiki.facepunch.com/gmod/NPC:FearSound
 function NPC:FearSound() end
+
+---Makes the NPC forget an entity or an enemy as unreachable. Use [NPC:IsUnreachable](https://wiki.facepunch.com/gmod/NPC:IsUnreachable) to check if an entity is still unreachable.
+---@realm server
+---@source https://wiki.facepunch.com/gmod/NPC:ForgetUnreachable
+---@param ent Entity The entity to forget as unreachable.
+function NPC:ForgetUnreachable(ent) end
 
 ---Force an NPC to play its FoundEnemy sound.
 ---@realm server
@@ -327,6 +346,16 @@ function NPC:GetGoalPos() end
 ---@return Entity # The entity we are trying to reach, or `NULL`.
 function NPC:GetGoalTarget() end
 
+---Returns the NPC navigation goal tolerance, i.e. how close to the target position the NPC needs to get to, to be considered there.
+---
+--- It is also used during path generation, to determine how close to the "goal/end position" path builder needs to build a path to.
+---
+--- Set by [NPC:SetGoalTolerance](https://wiki.facepunch.com/gmod/NPC:SetGoalTolerance).
+---@realm server
+---@source https://wiki.facepunch.com/gmod/NPC:GetGoalTolerance
+---@return number # The current tolerance distance in Hammer Units.
+function NPC:GetGoalTolerance() end
+
 ---Returns the 2D head direction of the NPC.
 ---@realm server
 ---@source https://wiki.facepunch.com/gmod/NPC:GetHeadDirection
@@ -385,6 +414,12 @@ function NPC:GetKnownEnemies() end
 ---@source https://wiki.facepunch.com/gmod/NPC:GetKnownEnemyCount
 ---@return number # Amount of entities that this NPC knows as enemies.
 function NPC:GetKnownEnemyCount() end
+
+---Returns the last time the NPC received any damage.
+---@realm server
+---@source https://wiki.facepunch.com/gmod/NPC:GetLastDamageTime
+---@return number # The last time the NPC received damage. See Global.CurTime.
+function NPC:GetLastDamageTime() end
 
 ---Returns the last registered or memorized position of the NPC. When using scheduling, the NPC will focus on navigating to the last position via nodes.
 ---
@@ -988,6 +1023,14 @@ function NPC:SetForceCrouch(force) end
 ---@source https://wiki.facepunch.com/gmod/NPC:SetFOV
 ---@param fov number The new FOV for the NPC in degrees.
 function NPC:SetFOV(fov) end
+
+---Sets the NPC navigation goal tolerance.
+---
+--- See [NPC:GetGoalTolerance](https://wiki.facepunch.com/gmod/NPC:GetGoalTolerance) for details.
+---@realm server
+---@source https://wiki.facepunch.com/gmod/NPC:SetGoalTolerance
+---@param tol number The new tolerance distance in Hammer Units.
+function NPC:SetGoalTolerance(tol) end
 
 ---Updates the NPC's hull and physics hull in order to match its model scale. [Entity:SetModelScale](https://wiki.facepunch.com/gmod/Entity:SetModelScale) seems to take care of this regardless.
 ---@realm server

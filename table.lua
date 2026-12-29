@@ -254,7 +254,9 @@ function table.HasValue(tbl, value) end
 ---@param target table Table to copy data to
 ---@param base table Table to copy data from
 ---@return table # Target
+---@[builtin_alias("table.Inherit")]
 function table.Inherit(target, base) end
+
 
 ---Inserts a value into a table at the end of the table or at the given position.
 --- **NOTE**: This function does not call the `__newindex` [metamethod](https://wiki.facepunch.com/gmod/Metamethods).

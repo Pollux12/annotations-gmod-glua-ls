@@ -195,10 +195,11 @@ function debug.setlocal(thread, level, index, value) end
 ---@realm menu
 ---@source https://wiki.facepunch.com/gmod/debug.setmetatable
 ---@param object any Object to set the metatable for.
----@param metatable table The metatable to set for the object.
+---@param metatable std.metatable|table|nil The metatable to set for the object.
 --- If this argument is nil, then the object's metatable is removed.
 ---@return boolean # true if the object's metatable was set successfully.
 function debug.setmetatable(object, metatable) end
+
 
 ---This function was removed due to security concerns.
 ---

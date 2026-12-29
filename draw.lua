@@ -81,6 +81,7 @@ function draw.RoundedBoxEx(cornerRadius, x, y, width, height, color, roundTopLef
 ---@return number # The height of the text. Same value as if you were calling surface.GetTextSize.
 function draw.SimpleText(text, font, x, y, color, xAlign, yAlign) end
 
+
 ---Creates a simple line of text that is outlined.
 ---@realm client
 ---@realm menu
@@ -98,23 +99,6 @@ function draw.SimpleText(text, font, x, y, color, xAlign, yAlign) end
 ---@return number # The height of the text. Same value as if you were calling surface.GetTextSize.
 function draw.SimpleTextOutlined(Text, font, x, y, color, xAlign, yAlign, outlinewidth, outlinecolor) end
 
-
----Creates a simple line of text that is outlined.
----@realm client
----@realm menu
----@source https://wiki.facepunch.com/gmod/draw.SimpleTextOutlined
----@param Text string The text to draw.
----@param font? string The font name to draw with. See surface.CreateFont to create your own, or Default_Fonts for a list of default fonts.
----@param x? number The X Coordinate.
----@param y? number The Y Coordinate.
----@param color? Color The color of the text.
----@param xAlign? number The alignment of the X Coordinate using Enums/TEXT_ALIGN.
----@param yAlign? number The alignment of the Y Coordinate using Enums/TEXT_ALIGN.
----@param outlinewidth number Width of the outline.
----@param outlinecolor? Color Color of the outline. Uses the Color.
----@return number # The width of the text. Same value as if you were calling surface.GetTextSize.
----@return number # The height of the text. Same value as if you were calling surface.GetTextSize.
-function draw.SimpleTextOutlined(Text, font, x, y, color, xAlign, yAlign, outlinewidth, outlinecolor) end
 
 ---Works like [draw.SimpleText](https://wiki.facepunch.com/gmod/draw.SimpleText) but uses a table structure instead.
 ---@realm client

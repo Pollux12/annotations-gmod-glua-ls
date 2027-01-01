@@ -461,8 +461,9 @@ function GM:EntityEmitSound(data) end
 ---@source https://wiki.facepunch.com/gmod/GM:EntityFireBullets
 ---@param entity Entity The entity that fired the bullet
 ---@param data Bullet The bullet data. See Structures/Bullet.
----@return boolean # * Return `true` to apply all changes done to the bullet table.
---- * Return `false` to suppress the bullet.
+---@return boolean # Return `false` to suppress the bullet
+---
+--- Return `true` only if you are inside the GM:EntityFireBullets function, in order to apply changes to the bullet from other hooks. If you are in a hook, rather than a GM function, you typically do not need to return `true`
 function GM:EntityFireBullets(entity, data) end
 
 ---Called when a key-value pair is set on an entity on map spawn. Is **not** called by [Entity:SetKeyValue](https://wiki.facepunch.com/gmod/Entity:SetKeyValue).

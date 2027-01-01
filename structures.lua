@@ -1241,7 +1241,7 @@ local MeshVertex = {}
 ---@class (partial) ModelInfo
 ---Identical to Entity:SkinCount.
 ---@field SkinCount number
----Valve key-value formatted info about the model's physics (Constraint Info, etc). This is limited to 4096 characters.
+---Valve key-value formatted info about the model's physics (Constraint Info, etc).
 ---
 --- This data can be parsed into a Lua table via util.KeyValuesToTablePreserveOrder
 ---@field KeyValues string

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:40:14Z",
+  "generatedAt": "2027-01-01T04:28:34Z",
   "plugins": [
     {
       "id": "cami",
@@ -20,7 +20,7 @@
       "artifact": {
         "branch": "gluals-annotations-plugin-cami",
         "manifest": "plugin.json",
-        "version": "2026-12-01T19:40:14Z"
+        "version": "2027-01-01T04:28:34Z"
       }
     },
     {
@@ -39,7 +39,7 @@
       "artifact": {
         "branch": "gluals-annotations-plugin-darkrp",
         "manifest": "plugin.json",
-        "version": "2026-12-01T19:40:14Z"
+        "version": "2027-01-01T04:28:34Z"
       }
     },
     {
@@ -60,7 +60,7 @@
       "artifact": {
         "branch": "gluals-annotations-plugin-helix",
         "manifest": "plugin.json",
-        "version": "2026-12-01T19:40:14Z"
+        "version": "2027-01-01T04:28:34Z"
       }
     }
   ]

@@ -964,9 +964,13 @@ function _G.Error(...) end
 function _G.error(message, errorLevel) end
 
 
----Throws a Lua error but does not break out of the current call stack.
+---Throws a Lua error but does not break out of the current call stack.  
 --- This function will not print a stack trace like a normal error would.
---- Essentially similar if not equivalent to [Global.Msg](https://wiki.facepunch.com/gmod/Global.Msg).
+---
+--- Useful for printing entirely custom error messages, including the stack.
+---
+--- See [Global.Msg](https://wiki.facepunch.com/gmod/Global.Msg) for a function that just prints a message to console.
+--- See [Global.ErrorNoHaltWithStack](https://wiki.facepunch.com/gmod/Global.ErrorNoHaltWithStack) for a function that also prints the current Lua stack.
 ---@realm shared
 ---@realm menu
 ---@source https://wiki.facepunch.com/gmod/Global.ErrorNoHalt
@@ -975,7 +979,7 @@ function _G.ErrorNoHalt(...) end
 
 ---Throws a Lua error but does not break out of the current call stack.
 ---
---- This function will print a stack trace like a normal error would.
+--- This function will print a stack trace like a normal error would, unlike [Global.ErrorNoHalt](https://wiki.facepunch.com/gmod/Global.ErrorNoHalt).
 ---@realm shared
 ---@realm menu
 ---@source https://wiki.facepunch.com/gmod/Global.ErrorNoHaltWithStack

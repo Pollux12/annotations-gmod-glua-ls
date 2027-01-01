@@ -547,7 +547,7 @@ function Weapon:IsWeaponVisible() end
 ---@return boolean # Return true to suppress this KeyValue or return false or nothing to apply this key value.
 function Weapon:KeyValue(key, value) end
 
----Returns the time since this weapon last fired a bullet with [Entity:FireBullets](https://wiki.facepunch.com/gmod/Entity:FireBullets) in seconds. It is not networked.
+---Returns the [Global.CurTime](https://wiki.facepunch.com/gmod/Global.CurTime) when this weapon last fired a bullet with [Entity:FireBullets](https://wiki.facepunch.com/gmod/Entity:FireBullets) in seconds. It is not networked.
 ---@realm shared
 ---@source https://wiki.facepunch.com/gmod/Weapon:LastShootTime
 ---@return number # The time in seconds when the last bullet was fired.

@@ -6,7 +6,6 @@ cvars = {}
 ---Adds a callback to be called when the named convar changes.
 ---
 --- This does not callback convars in the menu state.
---- This does not callback convars on the client with FCVAR_GAMEDLL and convars on the server without FCVAR_GAMEDLL.
 --- This does not callback convars on the client with FCVAR_REPLICATED.
 ---@realm shared
 ---@realm menu

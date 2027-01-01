@@ -1564,6 +1564,17 @@ function Entity:GetLayerSequence(layerID) end
 ---@return number # The current weight of the layer
 function Entity:GetLayerWeight(layerID) end
 
+---Returns the current life state of the entity. Most useful on NPCS and Players.
+---@realm shared
+---@source https://wiki.facepunch.com/gmod/Entity:GetLifeState
+---@return number # The `LIFE_*` enum. Possible values:
+--- * 0 - `LIFE_ALIVE` - Entity is considered alive
+--- * 1 - `LIFE_DYING` - Playing death animation or still falling off of a ledge waiting to hit ground, etc
+--- * 2 - `LIFE_DEAD` - Dead. Lying still.
+--- * 3 - `LIFE_RESPAWNABLE` - Unused. Do not use. Ignore.
+--- * 4 - `LIFE_DISCARDBODY` - Unused. Do not use. Ignore.
+function Entity:GetLifeState() end
+
 ---Returns the entity that is being used as the light origin position for this entity.
 ---@realm server
 ---@source https://wiki.facepunch.com/gmod/Entity:GetLightingOriginEntity
@@ -4147,6 +4158,19 @@ function Entity:SelectSchedule() end
 ---@param act ACT The activity ID, see Enums/ACT.
 ---@return number # The sequence ID, or `-1` if not found.
 function Entity:SelectWeightedSequence(act) end
+
+---Returns sequence ID corresponding to given activity ID and modifiers.
+--- The table must contain a list of modifiers as [string](https://wiki.facepunch.com/gmod/string)s. The sequence with the best match is selected.
+---
+--- See also [Entity:SelectWeightedSequenceSeeded](https://wiki.facepunch.com/gmod/Entity:SelectWeightedSequenceSeeded) and [Entity:SelectWeightedSequence](https://wiki.facepunch.com/gmod/Entity:SelectWeightedSequence).
+---
+--- **NOTE**: This method of selecting a sequence ignores activity weights.
+---@realm shared
+---@source https://wiki.facepunch.com/gmod/Entity:SelectWeightedSequenceFromModifiers
+---@param act ACT The activity ID, see Enums/ACT.
+---@param modifiers table The activity modifiers. Can be an empty table for selecting animations without any modifiers.
+---@return number # The sequence ID, or `-1` if not found.
+function Entity:SelectWeightedSequenceFromModifiers(act, modifiers) end
 
 ---Returns the sequence ID corresponding to given activity ID, and uses the provided seed for random selection. The seed should be the same server-side and client-side if used in a predicted environment.
 ---
